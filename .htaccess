@@ -1,0 +1,35 @@
+Options -Indexes
+ServerSignature Off
+
+# Protect sensitive files
+<Files "*.db">
+    Order allow,deny
+    Deny from all
+</Files>
+<Files "*.txt">
+    Order allow,deny
+    Deny from all
+</Files>
+<Files "*.gpx">
+    # GPX downloads are handled via PHP — allow direct too
+    Order allow,deny
+    Allow from all
+</Files>
+
+# Protect data directory
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to /data/
+    RewriteRule ^data/ - [F,L]
+
+    # Block direct access to /includes/
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# PHP settings
+<IfModule mod_php.c>
+    php_value upload_max_filesize 20M
+    php_value post_max_size 25M
+    php_value max_file_uploads 30
+</IfModule>
